@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дорноговь Аймгийн Инженерүүдийн Холбоо</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Noto+Sans+Mongolian&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B2A4A;
+    --orange: #F4851F;
+    --orange-light: #FFA64D;
+    --gold: #F5C842;
+    --white: #FFFFFF;
+    --light: #F0F4FA;
+    --gray: #64748B;
+    --dark: #0F1E35;
+    --green: #22C55E;
+    --teal: #0891B2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', 'Noto Sans Mongolian', sans-serif;
+    background: var(--white);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ── SITE NAV ── */
+  .site-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(15,30,53,0.96);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 62px;
+    border-bottom: 2px solid var(--orange);
+  }
+  .site-nav .logo-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    color: var(--white);
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+  }
+  .site-nav .logo-text span { color: var(--orange); }
+  .page-tabs {
+    display: flex;
+    gap: 4px;
+  }
+  .page-tab {
+    padding: 7px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+    color: rgba(255,255,255,0.65);
+    border: 1.5px solid transparent;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.3px;
+    background: none;
+  }
+  .page-tab:hover { color: var(--white); border-color: rgba(244,133,31,0.4); }
+  .page-tab.active {
+    background: var(--orange);
+    color: var(--white);
+    border-color: var(--orange);
+  }
+
+  /* ── PAGE SYSTEM ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ═══════════════════════════════════════════
+     PAGE 1 — SOLAR PROJECT
+  ═══════════════════════════════════════════ */
+
+  /* HERO */
+  .solar-hero {
+    min-height: 100vh;
+    background: var(--dark);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 62px;
+  }
+  .solar-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(244,133,31,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(8,145,178,0.12) 0%, transparent 60%);
+  }
+  /* Sun illustration */
+  .sun-bg {
+    position: absolute;
+    right: -80px; top: 50%;
+    transform: translateY(-50%);
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,133,31,0.22) 0%, rgba(244,133,31,0.06) 50%, transparent 70%);
+    animation: pulse-sun 4s ease-in-out infinite;
+  }
+  .sun-ring {
+    position: absolute;
+    right: 20px; top: 50%;
+    transform: translateY(-50%);
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    border: 2px solid rgba(244,133,31,0.25);
+    animation: rotate-ring 20s linear infinite;
+  }
+  .sun-ring::after {
+    content: '☀';
+    position: absolute;
+    top: -18px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 32px;
+  }
+  @keyframes pulse-sun { 0%,100%{opacity:0.7;transform:translateY(-50%) scale(1)} 50%{opacity:1;transform:translateY(-50%) scale(1.05)} }
+  @keyframes rotate-ring { from{transform:translateY(-50%) rotate(0)} to{transform:translateY(-50%) rotate(360deg)} }
+
+  .solar-hero-inner {
+    position: relative;
+    z-index: 2;
+    padding: 80px 8% 80px;
+    max-width: 680px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(244,133,31,0.15);
+    border: 1px solid rgba(244,133,31,0.4);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--orange);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .badge::before { content: '●'; font-size: 8px; animation: blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .solar-hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(36px, 5vw, 58px);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .solar-hero h1 em {
+    font-style: normal;
+    color: var(--orange);
+  }
+  .solar-hero .hero-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 520px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--orange);
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.25s;
+    letter-spacing: 0.3px;
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,133,31,0.4); }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--white);
+    padding: 13px 26px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    transition: all 0.25s;
+  }
+  .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+
+  /* STATS ROW */
+  .stats-strip {
+    background: var(--orange);
+    padding: 28px 8%;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .stat-item { text-align: center; }
+  .stat-item .num {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 32px;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-item .lbl {
+    font-size: 12px;
+    color: rgba(255,255,255,0.82);
+    font-weight: 500;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* SECTIONS */
+  .section { padding: 90px 8%; }
+  .section-light { background: var(--light); }
+  .section-dark { background: var(--navy); color: var(--white); }
+
+  .section-label {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-family: 'Montserrat', sans-serif;
+  }
+  h2.section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(26px, 3.5vw, 40px);
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: 52px;
+  }
+  .section-dark .section-sub { color: rgba(255,255,255,0.6); }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .about-text p {
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: #334155;
+    margin-bottom: 20px;
+  }
+  .highlight-box {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 28px 30px;
+    border-left: 4px solid var(--orange);
+  }
+  .highlight-box p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.85);
+  }
+  .about-visual {
+    background: linear-gradient(135deg, var(--navy) 0%, #0d1f3c 100%);
+    border-radius: 16px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .mini-stat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 16px 20px;
+    border: 1px solid rgba(255,255,255,0.09);
+  }
+  .mini-stat .icon {
+    font-size: 28px;
+    width: 48px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .mini-stat .info .val {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--orange);
+  }
+  .mini-stat .info .desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 2px;
+  }
+
+  /* OFFER CARDS */
+  .offer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .offer-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 32px 28px;
+    border: 1.5px solid #E2E8F0;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .offer-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .offer-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(27,42,74,0.12); }
+  .offer-card:hover::before { transform: scaleX(1); }
+  .offer-card .card-icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    background: rgba(244,133,31,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  .offer-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .offer-card p {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+  .offer-card .tag {
+    display: inline-block;
+    margin-top: 16px;
+    background: rgba(34,197,94,0.1);
+    color: #16a34a;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 50px;
+  }
+
+  /* COMPARISON */
+  .compare-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .compare-card {
+    border-radius: 14px;
+    padding: 32px;
+    position: relative;
+  }
+  .compare-card.bad {
+    background: #FEF2F2;
+    border: 2px solid #FECACA;
+  }
+  .compare-card.good {
+    background: var(--navy);
+    border: 2px solid var(--orange);
+    color: var(--white);
+  }
+  .compare-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .compare-card.bad .compare-label { color: #DC2626; }
+  .compare-card.good .compare-label { color: var(--orange); }
+  .compare-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .compare-item .dot { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .compare-card.bad .compare-item { color: #7F1D1D; }
+  .compare-card.good .compare-item { color: rgba(255,255,255,0.85); }
+  .vs-badge {
+    position: absolute;
+    top: 50%; right: -22px;
+    transform: translateY(-50%);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--white);
+    font-weight: 900;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: 0 4px 16px rgba(244,133,31,0.5);
+  }
+
+  /* INVESTOR SECTION */
+  .invest-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .return-cards { display: flex; flex-direction: column; gap: 16px; }
+  .return-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    transition: all 0.25s;
+  }
+  .return-card:hover { background: rgba(255,255,255,0.11); transform: translateX(4px); }
+  .return-card .rc-icon {
+    font-size: 28px;
+    width: 52px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .return-card .rc-val {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--orange);
+  }
+  .return-card .rc-desc { font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+  .invest-cta-box {
+    background: rgba(244,133,31,0.12);
+    border: 2px solid rgba(244,133,31,0.35);
+    border-radius: 16px;
+    padding: 36px 32px;
+    text-align: center;
+  }
+  .invest-cta-box .big-pct {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 72px;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .invest-cta-box .big-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  /* REGISTER SECTION */
+  .reg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .reg-card {
+    border-radius: 16px;
+    padding: 44px 40px;
+    text-align: center;
+    transition: transform 0.3s;
+  }
+  .reg-card:hover { transform: translateY(-4px); }
+  .reg-card.citizen {
+    background: linear-gradient(135deg, #0F2744 0%, #1B2A4A 100%);
+    border: 2px solid rgba(244,133,31,0.3);
+  }
+  .reg-card.investor {
+    background: linear-gradient(135deg, #7C2D12 0%, #9A3412 100%);
+    border: 2px solid rgba(244,133,31,0.4);
+  }
+  .reg-card .reg-icon { font-size: 48px; margin-bottom: 20px; }
+  .reg-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .reg-card p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  /* ═══════════════════════════════════════════
+     PAGE 2 — ENGINEERS ASSOCIATION
+  ═══════════════════════════════════════════ */
+
+  .assoc-hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 8% 80px;
+  }
+  .assoc-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(244,133,31,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 70% at 80% 100%, rgba(8,145,178,0.1) 0%, transparent 50%);
+  }
+  /* Grid lines decoration */
+  .assoc-hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .assoc-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+  }
+  .assoc-emblem {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: var(--orange);
+    margin: 0 auto 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    box-shadow: 0 0 60px rgba(244,133,31,0.5);
+    animation: glow 3s ease-in-out infinite;
+  }
+  @keyframes glow { 0%,100%{box-shadow:0 0 40px rgba(244,133,31,0.4)} 50%{box-shadow:0 0 80px rgba(244,133,31,0.7)} }
+
+  .assoc-hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(28px, 4vw, 50px);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 18px;
+  }
+  .assoc-hero h1 span { color: var(--orange); }
+  .assoc-hero .tagline {
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+  .assoc-hero .tagline-mn {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 44px;
+  }
+  .social-btns {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+  }
+  .fb-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    transition: all 0.25s;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .fb-btn.page-btn { background: #1877F2; color: #fff; }
+  .fb-btn.group-btn { background: rgba(255,255,255,0.1); color: #fff; border: 1.5px solid rgba(255,255,255,0.25); }
+  .fb-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+  .fb-icon { font-size: 18px; }
+
+  .hero-stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .hs-item {
+    padding: 22px 32px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+    flex: 1;
+    min-width: 120px;
+  }
+  .hs-item:last-child { border-right: none; }
+  .hs-item .hn { font-family:'Montserrat',sans-serif; font-weight:900; font-size:26px; color:var(--orange); }
+  .hs-item .hl { font-size:11px; color:rgba(255,255,255,0.5); margin-top:4px; }
+
+  /* VISION */
+  .vision-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .vision-text h2 { color: var(--navy); }
+  .vision-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .vtag {
+    background: var(--orange);
+    color: var(--white);
+    padding: 7px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .vtag.outline {
+    background: transparent;
+    border: 1.5px solid var(--navy);
+    color: var(--navy);
+  }
+  .vision-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .vision-card {
+    background: var(--light);
+    border-radius: 12px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-left: 4px solid var(--orange);
+  }
+  .vision-card .vi { font-size: 26px; }
+  .vision-card .vt { font-weight: 700; font-size: 14px; color: var(--navy); font-family:'Montserrat',sans-serif; }
+  .vision-card .vd { font-size: 12.5px; color: var(--gray); margin-top: 2px; }
+
+  /* STRUCTURE */
+  .structure-wrap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .dept-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+    transition: all 0.25s;
+    border-top: 3px solid var(--orange);
+  }
+  .dept-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+  .dept-card .dept-icon { font-size: 32px; margin-bottom: 12px; }
+  .dept-card .dept-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .dept-card .dept-sub { font-size: 12px; color: rgba(255,255,255,0.45); }
+
+  /* ANNUAL PLAN */
+  .plan-timeline { display: flex; flex-direction: column; gap: 0; }
+  .plan-item {
+    display: grid;
+    grid-template-columns: 100px 28px 1fr;
+    gap: 0 20px;
+    align-items: start;
+    padding-bottom: 28px;
+  }
+  .plan-item:last-child { padding-bottom: 0; }
+  .plan-month {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--orange);
+    padding-top: 2px;
+    text-align: right;
+  }
+  .plan-dot-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .plan-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--orange);
+    border: 3px solid var(--dark);
+    box-shadow: 0 0 0 2px var(--orange);
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .plan-line {
+    flex: 1;
+    width: 2px;
+    background: rgba(244,133,31,0.25);
+    margin-top: 4px;
+  }
+  .plan-item:last-child .plan-line { display: none; }
+  .plan-content {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 4px;
+  }
+  .plan-content h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .plan-content p { font-size: 12.5px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+  .plan-sdg {
+    display: inline-block;
+    margin-top: 8px;
+    background: rgba(244,133,31,0.15);
+    border: 1px solid rgba(244,133,31,0.3);
+    color: var(--orange);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-family: 'Montserrat',sans-serif;
+  }
+
+  /* GOALS */
+  .goals-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .goal-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 28px;
+    border: 1.5px solid #E2E8F0;
+    transition: all 0.3s;
+  }
+  .goal-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(27,42,74,0.1); }
+  .goal-card .sdg-tag {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--orange);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 16px;
+    font-family: 'Montserrat',sans-serif;
+  }
+  .goal-card h3 {
+    font-family: 'Montserrat',sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .goal-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .goal-card ul li {
+    font-size: 13.5px;
+    color: var(--gray);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .goal-card ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--orange);
+    font-weight: 700;
+  }
+
+  /* FOOTER */
+  .site-footer {
+    background: var(--dark);
+    padding: 50px 8% 30px;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Montserrat',sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .footer-logo span { color: var(--orange); }
+  .footer-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+  .footer-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--orange); }
+  .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.07); margin: 24px 0; }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+  /* RESPONSIVE */
+  @media(max-width: 768px) {
+    .about-grid, .invest-grid, .vision-grid, .compare-wrap, .reg-grid { grid-template-columns: 1fr; }
+    .structure-wrap { grid-template-columns: 1fr 1fr; }
+    .goals-grid { grid-template-columns: 1fr; }
+    .vs-badge { display: none; }
+    .plan-item { grid-template-columns: 80px 24px 1fr; gap: 0 12px; }
+    .compare-card { position: static; }
+    .hs-item { min-width: 90px; padding: 18px 16px; }
+    .site-nav { padding: 0 4%; }
+    .page-tab { padding: 6px 10px; font-size: 11px; }
+    .site-nav .logo-text { font-size: 11px; }
+  }
+  @media(max-width: 520px) {
+    .structure-wrap { grid-template-columns: 1fr; }
+    .sun-ring, .sun-bg { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── SITE NAV ── -->
+<nav class="site-nav">
+  <div class="logo-text">ДОРНОГОВЬ АЙМГИЙН<br><span>ИНЖЕНЕРҮҮДИЙН ХОЛБОО</span></div>
+  <div class="page-tabs">
+    <button class="page-tab active" onclick="showPage('solar')">☀ Нарны Төсөл</button>
+    <button class="page-tab" onclick="showPage('assoc')">⚙ Холбоо</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     PAGE 1 — SOLAR PROJECT
+═══════════════════════════════════════════ -->
+<div id="page-solar" class="page active">
+
+  <!-- HERO -->
+  <section class="solar-hero">
+    <div class="sun-bg"></div>
+    <div class="sun-ring"></div>
+    <div class="solar-hero-inner">
+      <div class="badge">Solar Ease — 100 Өрхийн Төсөл</div>
+      <h1>Нүүрснээс <em>Нарны</em><br>Цахилгаанд шилж</h1>
+      <p class="hero-sub">Дорноговь аймгийн Сайншанд хотод 100 айл өрхийг 6кВт нарны системд холбон, цэвэр эрчим хүч, хэмнэлттэй халаалт, тогтвортой ирээдүйг бүтээх төсөл.</p>
+      <div class="hero-ctas">
+        <a href="#citizen-reg" class="btn-primary">🏠 Систем авах бүртгэл</a>
+        <a href="#investor-reg" class="btn-outline">💰 Хөрөнгө оруулагч бүртгэл</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="stat-item"><div class="num">100</div><div class="lbl">Хамрагдах өрх</div></div>
+    <div class="stat-item"><div class="num">6кВт</div><div class="lbl">Системийн хүчин чадал</div></div>
+    <div class="stat-item"><div class="num">7%</div><div class="lbl">Жилийн өгөөж</div></div>
+    <div class="stat-item"><div class="num">5 жил</div><div class="lbl">Лизингийн хугацаа</div></div>
+    <div class="stat-item"><div class="num">250 тн</div><div class="lbl">CO₂ хэмнэлт/жил</div></div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="section-label">Төслийн танилцуулга</span>
+        <h2 class="section-title">Solar Ease гэж юу вэ?</h2>
+        <p>Сайншанд хотын гэр хорооллын өрхүүд өвлийн улиралд нүүрс түлшинд тулгуурлан халаадаг бөгөөд энэ нь агаарын бохирдол, өндөр зардал, эрүүл мэндийн асуудал үүсгэдэг. Solar Ease төсөл нь энэ байдлыг нарны цэвэр эрчим хүчээр шийдэх зорилготой.</p>
+        <p>Дорноговь аймаг нь жилд <strong>1,678 кВт.ц/м²</strong> нарны цацрагийн потенциалтай — энэ нь нарны систем суурилуулахад улс орон даяар хамгийн тохиромжтой бүс нутгийн нэг юм.</p>
+        <div class="highlight-box">
+          <p>💡 <strong>SAM програмын тооцооллоор</strong> нэг айлын 6кВт систем жилд <strong>9,280 кВт.ц</strong> цахилгаан үйлдвэрлэж, айлын жилийн нийт 9,450 кВт.ц хэрэглээг бараг бүрэн хангана.</p>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="mini-stat">
+          <div class="icon">☀️</div>
+          <div class="info">
+            <div class="val">Bluesun 640Вт</div>
+            <div class="desc">Монокристалл нарны панел × 8ш</div>
+          </div>
+        </div>
+        <div class="mini-stat">
+          <div class="icon">⚡</div>
+          <div class="info">
+            <div class="val">Growatt 6кВт</div>
+            <div class="desc">Гибрид инвертер — 97.36% үр ашиг</div>
+          </div>
+        </div>
+        <div class="mini-stat">
+          <div class="icon">🔥</div>
+          <div class="info">
+            <div class="val">Univatt 1.5кВт×2</div>
+            <div class="desc">Чулуун цахилгаан халаагуур — MNS стандарт</div>
+          </div>
+        </div>
+        <div class="mini-stat">
+          <div class="icon">📋</div>
+          <div class="info">
+            <div class="val">9,280 кВт.ц/жил</div>
+            <div class="desc">Нэг системийн жилийн үйлдвэрлэл</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITIZEN OFFER -->
+  <section class="section section-light">
+    <span class="section-label">Иргэдэд санал болгох</span>
+    <h2 class="section-title">Таны гэрт нарны систем суулгах</h2>
+    <p class="section-sub">Нэг удаагийн зардалгүй, сарын хөнгөн лизингээр орчин үеийн нарны систем авах боломж.</p>
+    <div class="offer-grid">
+      <div class="offer-card">
+        <div class="card-icon">⚡</div>
+        <h3>Иж бүрэн нарны систем</h3>
+        <p>Bluesun нарны панел, Growatt гибрид инвертер, Univatt цахилгаан халаагуурыг хамтад нь суурилуулж, бүрэн ашиглалтад оруулна.</p>
+        <span class="tag">✓ Мэргэжлийн суурилуулалт</span>
+      </div>
+      <div class="offer-card">
+        <div class="card-icon">💳</div>
+        <h3>Хэмнэлттэй лизинг</h3>
+        <p>Сарын зөвхөн <strong>446,000₮ (≈$125)</strong> лизинг төлж, 5 жилийн дараа систем таны бүрэн өмч болно. Арилжааны банкны зээлээс хамаагүй хэмнэлттэй.</p>
+        <span class="tag">✓ 5 жилийн дараа бүрэн өмч</span>
+      </div>
+      <div class="offer-card">
+        <div class="card-icon">🛡️</div>
+        <h3>5 жилийн баталгаа</h3>
+        <p>Тоног төхөөрөмж болон суурилуулалтад 5 жилийн бүрэн баталгаа. Техникийн асуудал гарвал мэргэжлийн баг шийдвэрлэнэ.</p>
+        <span class="tag">✓ Бүрэн хамгаалалт</span>
+      </div>
+      <div class="offer-card">
+        <div class="card-icon">🔧</div>
+        <h3>Тогтмол үзлэг, засвар</h3>
+        <p>Жил тутмын тогтмол техникийн үзлэг, системийн мониторинг, засвар үйлчилгээг 5 жилийн хугацаанд хамруулна.</p>
+        <span class="tag">✓ Урьдчилан санхүүжсэн</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section class="section">
+    <div style="text-align:center; margin-bottom:48px;">
+      <span class="section-label">Харьцуулалт</span>
+      <h2 class="section-title">Банкны зээлтэй харьцуулахад</h2>
+      <p class="section-sub" style="margin:0 auto;">Solar Ease лизинг нь арилжааны банкны зээлийн нөхцөлөөс хамаагүй давуу.</p>
+    </div>
+    <div class="compare-wrap">
+      <div class="compare-card bad">
+        <div class="compare-label">❌ Арилжааны банкны зээл</div>
+        <div class="compare-item"><span class="dot">✗</span><span>Жилийн <strong>16.8%</strong> хүүтэй зээл</span></div>
+        <div class="compare-item"><span class="dot">✗</span><span>30 сар хүртэлх богино хугацаа</span></div>
+        <div class="compare-item"><span class="dot">✗</span><span>Барьцаа хөрөнгө шаардагдана</span></div>
+        <div class="compare-item"><span class="dot">✗</span><span>Баталгаа, үйлчилгээ ороогүй</span></div>
+        <div class="compare-item"><span class="dot">✗</span><span>Зээлийн хүүгийн ачаалал өндөр</span></div>
+        <div class="vs-badge">VS</div>
+      </div>
+      <div class="compare-card good">
+        <div class="compare-label">✅ Solar Ease лизинг</div>
+        <div class="compare-item"><span class="dot">✓</span><span>Банкны хүүгээс хамаагүй бага нөхцөл</span></div>
+        <div class="compare-item"><span class="dot">✓</span><span>60 сар / 5 жилийн урт хугацаа</span></div>
+        <div class="compare-item"><span class="dot">✓</span><span>Барьцаа шаардахгүй</span></div>
+        <div class="compare-item"><span class="dot">✓</span><span>5 жилийн баталгаа + үзлэг бүгд орно</span></div>
+        <div class="compare-item"><span class="dot">✓</span><span>5 жилд систем бүрэн өмч болно</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVESTOR -->
+  <section class="section section-dark" id="investor-reg">
+    <div class="invest-grid">
+      <div>
+        <span class="section-label">Хөрөнгө оруулагчид</span>
+        <h2 class="section-title" style="color:var(--white)">Ногоон хөрөнгө оруулалт</h2>
+        <p class="section-sub">Байгаль орчинд ээлтэй, тогтвортой өгөөжтэй, баталгаатай хөрөнгө оруулалтын боломж.</p>
+        <div class="return-cards">
+          <div class="return-card">
+            <div class="rc-icon">📈</div>
+            <div>
+              <div class="rc-val">7% / жил</div>
+              <div class="rc-desc">Жилийн тогтмол баталгаат өгөөж — 135,000,000₮/жил</div>
+            </div>
+          </div>
+          <div class="return-card">
+            <div class="rc-icon">🌿</div>
+            <div>
+              <div class="rc-val">Ногоон хөрөнгө оруулалт</div>
+              <div class="rc-desc">250 тн CO₂ хэмнэлт/жил — Карбон кредитийн нэмэлт боломж</div>
+            </div>
+          </div>
+          <div class="return-card">
+            <div class="rc-icon">🔒</div>
+            <div>
+              <div class="rc-val">Хөрөнгийн баталгаа</div>
+              <div class="rc-desc">5 жилд 100% буцаалт + 35% нийт өгөөж — 71.7M₮ буфер сан</div>
+            </div>
+          </div>
+          <div class="return-card">
+            <div class="rc-icon">💵</div>
+            <div>
+              <div class="rc-val">2,604,000,000₮</div>
+              <div class="rc-desc">5 жилийн нийт буцаалт (үндсэн + өгөөж)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="invest-cta-box">
+        <div class="big-pct">35%</div>
+        <div class="big-sub">5 жилийн нийт хөрөнгийн өгөөж<br>Жилийн 7% тогтмол, найдвартай</div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeITG3lI90RWGeFVAm0xihNIZf0E21hme9_qVt2F6wZqEC9AQ/viewform?usp=header" target="_blank" class="btn-primary" style="justify-content:center; width:100%; margin-bottom:14px;">
+          💰 Хөрөнгө оруулагч бүртгэл
+        </a>
+        <p style="font-size:12px; color:rgba(255,255,255,0.4); line-height:1.6;">Дорноговь аймгийн инженерүүдийн холбоо | 2026 | 1$=3,560₮</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section class="section section-dark" id="citizen-reg">
+    <div style="text-align:center; margin-bottom:48px;">
+      <span class="section-label">Бүртгэл</span>
+      <h2 class="section-title" style="color:var(--white)">Та хаана байна?</h2>
+      <p class="section-sub" style="margin:0 auto;">Систем авах иргэн, эсвэл хөрөнгө оруулагч — аль ч тохиолдолд доорх холбоосоор бүртгүүлнэ үү.</p>
+    </div>
+    <div class="reg-grid">
+      <div class="reg-card citizen">
+        <div class="reg-icon">🏠</div>
+        <h3>Нарны систем авах иргэн</h3>
+        <p>Сайншанд хотын гэр хорооллын айл өрх та бүртгэл өгч, 446,000₮/сар лизингээр нарны систем авах боломжтой. 5 жилийн дараа систем таных болно!</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdQOor1yRRppXuEUau0xAPfDOK_5TwSHJEfbtXdJc7Pvt04bw/viewform?usp=header" target="_blank" class="btn-primary" style="justify-content:center; width:100%;">
+          🏠 Иргэний бүртгэл →
+        </a>
+      </div>
+      <div class="reg-card investor">
+        <div class="reg-icon">💼</div>
+        <h3>Хөрөнгө оруулагч</h3>
+        <p>1,929,000,000₮ нийт хөрөнгө оруулалтад оролцон, жилд тогтмол 7% өгөөж + 5 жилд бүрэн үндсэн хөрөнгийн буцаалт авах. Ногоон, баталгаатай хөрөнгө оруулалт!</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeITG3lI90RWGeFVAm0xihNIZf0E21hme9_qVt2F6wZqEC9AQ/viewform?usp=header" target="_blank" class="btn-primary" style="justify-content:center; width:100%; background:var(--orange);">
+          💰 Хөрөнгө оруулагчийн бүртгэл →
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-solar -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE 2 — ENGINEERS ASSOCIATION
+═══════════════════════════════════════════ -->
+<div id="page-assoc" class="page">
+
+  <!-- HERO -->
+  <section class="assoc-hero">
+    <div class="assoc-hero-content">
+      <div class="assoc-emblem">⚙</div>
+      <h1>Дорноговь Аймгийн<br><span>Инженерүүдийн Холбоо</span></h1>
+      <p class="tagline">"Local roots. National strength. Global engineering."</p>
+      <p class="tagline-mn">"Орон нутгаас – Үндэсний – Дэлхийн инженерчлэл."</p>
+      <div class="social-btns">
+        <a href="https://www.facebook.com/profile.php?id=61585797797165" target="_blank" class="fb-btn page-btn">
+          <span class="fb-icon">f</span> Facebook Хуудас
+        </a>
+        <a href="https://www.facebook.com/groups/658585406810794" target="_blank" class="fb-btn group-btn">
+          <span class="fb-icon">👥</span> Facebook Групп
+        </a>
+      </div>
+      <div class="hero-stats-row">
+        <div class="hs-item"><div class="hn">100+</div><div class="hl">Гишүүн инженер</div></div>
+        <div class="hs-item"><div class="hn">6</div><div class="hl">Салбар хороо</div></div>
+        <div class="hs-item"><div class="hn">2026</div><div class="hl">Үүсгэн байгуулсан</div></div>
+        <div class="hs-item"><div class="hn">WFEO</div><div class="hl">Дэлхийн холбоо</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION & GOALS -->
+  <section class="section">
+    <div class="vision-grid">
+      <div class="vision-text">
+        <span class="section-label">Алсын Хараа</span>
+        <h2 class="section-title">Орон нутгаас дэлхийн тавцанд</h2>
+        <p style="font-size:15.5px; color:var(--gray); line-height:1.8; margin-bottom:20px;">Дорноговь аймгийн 100 мэргэшсэн инженер — Дорноговь аймгаас эхэлсэн үндэсний инженерүүдийн холбоо — Дэлхийн инженерийн байгууллагын холбооны гишүүн байгууллага болох зорилготой.</p>
+        <div class="vision-tags">
+          <span class="vtag">SDG уялдаа</span>
+          <span class="vtag">WFEO гишүүн</span>
+          <span class="vtag outline">Орон нутгийн хөгжил</span>
+          <span class="vtag outline">Инноваци</span>
+          <span class="vtag outline">Боловсрол</span>
+        </div>
+      </div>
+      <div class="vision-cards">
+        <div class="vision-card">
+          <div class="vi">🏛️</div>
+          <div>
+            <div class="vt">Байгуулагдсан он</div>
+            <div class="vd">2026 оны 1-р сард чөлөөт уулзалтаар 100+ инженер нэгдэж, 2-р сарын 2-нд улсын бүртгэлд орсон</div>
+          </div>
+        </div>
+        <div class="vision-card">
+          <div class="vi">🌐</div>
+          <div>
+            <div class="vt">Олон улсын хамтын ажиллагаа</div>
+            <div class="vd">World Federation of Engineering Organizations (WFEO)-д гишүүнээр элсэх хүсэлт гаргасан</div>
+          </div>
+        </div>
+        <div class="vision-card">
+          <div class="vi">📚</div>
+          <div>
+            <div class="vt">Боловсрол & Хөгжил</div>
+            <div class="vd">Hackathon, Robotics, сургалт — ирээдүйн инженерүүдийг бэлтгэх</div>
+          </div>
+        </div>
+        <div class="vision-card">
+          <div class="vi">🤝</div>
+          <div>
+            <div class="vt">Төр-Хувийн хэвшлийн хамтын ажиллагаа</div>
+            <div class="vd">ЗДТГ, ААН, мэргэжлийн холбоодтой идэвхтэй хамтран ажиллана</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUCTURE -->
+  <section class="section section-dark">
+    <div style="text-align:center; margin-bottom:48px;">
+      <span class="section-label">Бүтэц</span>
+      <h2 class="section-title" style="color:var(--white)">Салбар хороодын бүтэц</h2>
+      <p class="section-sub" style="margin:0 auto;">6 мэргэжлийн салбар хороог Удирдах Зөвлөлийн дарга болон Гүйцэтгэх захирал удирдана.</p>
+    </div>
+    <div class="structure-wrap">
+      <div class="dept-card">
+        <div class="dept-icon">⚡</div>
+        <div class="dept-name">Эрчим хүчний салбар</div>
+        <div class="dept-sub">Сэргээгдэх эрчим хүч, ногоон технологи</div>
+      </div>
+      <div class="dept-card">
+        <div class="dept-icon">🏗️</div>
+        <div class="dept-name">Барилгын салбар</div>
+        <div class="dept-sub">Пассив барилга, эрчим хүч хэмнэлт</div>
+      </div>
+      <div class="dept-card">
+        <div class="dept-icon">💧</div>
+        <div class="dept-name">Ус хангамжийн салбар</div>
+        <div class="dept-sub">Усны нөөц, дэд бүтэц, чанар</div>
+      </div>
+      <div class="dept-card">
+        <div class="dept-icon">🌿</div>
+        <div class="dept-name">Байгаль орчны салбар</div>
+        <div class="dept-sub">Говийн экосистем, тогтвортой хөгжил</div>
+      </div>
+      <div class="dept-card">
+        <div class="dept-icon">⛏️</div>
+        <div class="dept-name">Уул уурхайн салбар</div>
+        <div class="dept-sub">Тогтвортой уул уурхай, технологи</div>
+      </div>
+      <div class="dept-card">
+        <div class="dept-icon">🛣️</div>
+        <div class="dept-name">Зам тээврийн салбар</div>
+        <div class="dept-sub">Дэд бүтэц, аюулгүй зам харилцаа</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANNUAL PLAN -->
+  <section class="section section-dark">
+    <div style="text-align:center; margin-bottom:52px;">
+      <span class="section-label">2026 оны Ажлын Төлөвлөгөө</span>
+      <h2 class="section-title" style="color:var(--white)">Жилийн хуваарь</h2>
+      <p class="section-sub" style="margin:0 auto;">Удирдах зөвлөлийн 2026 оны 03 сарын 08-ны өдрийн 002 тогтоолоор батлагдсан.</p>
+    </div>
+    <div class="plan-timeline" style="max-width:700px; margin:0 auto;">
+      <div class="plan-item">
+        <div class="plan-month">1-р сар</div>
+        <div class="plan-dot-col"><div class="plan-dot"></div><div class="plan-line"></div></div>
+        <div>
+          <div class="plan-content">
+            <h4>Чөлөөт уулзалт — Холбоо байгуулах</h4>
+            <p>Дорноговь аймгийн ЗДТГ-тай хамтран +100 инженерийг хамруулсан үүсгэн байгуулах уулзалт</p>
+            <span class="plan-sdg">SDG 17 · Хамтын ажиллагаа</span>
+          </div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-month">2-р сар</div>
+        <div class="plan-dot-col"><div class="plan-dot"></div><div class="plan-line"></div></div>
+        <div>
+          <div class="plan-content">
+            <h4>Улсын бүртгэлд бүртгүүлэх</h4>
+            <p>Холбоог албан ёсоор улсын бүртгэлд оруулж, тамга, гэрчилгээ авах</p>
+            <span class="plan-sdg">SDG 16 · Засаглал</span>
+          </div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-month">3-р сар</div>
+        <div class="plan-dot-col"><div class="plan-dot"></div><div class="plan-line"></div></div>
+        <div>
+          <div class="plan-content">
+            <h4>Сэргээгдэх эрчим хүчний сургалт & Бусад холбоодтой хамтын ажиллагаа</h4>
+            <p>Иргэд, ААН-үүдэд зориулсан сургалт (+100 иргэн) · Их говийн хөгжлийн гарц ОНӨААТҮГ болон 10+ мэргэжлийн холбоодтой санал солилцох</p>
+            <span class="plan-sdg">SDG 7 · SDG 17</span>
+          </div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-month">4-р сар</div>
+        <div class="plan-dot-col"><div class="plan-dot"></div><div class="plan-line"></div></div>
+        <div>
+          <div class="plan-content">
+            <h4>Дорноговь Робот — 2026 тэмцээн</h4>
+            <p>Аймгийн Боловсролын төвтэй хамтран +100 сурагчийг хамруулсан робот тэмцээн зохион байгуулах</p>
+            <span class="plan-sdg">SDG 4 · Боловсрол</span>
+          </div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-month">5-р сар</div>
+        <div class="plan-dot-col"><div class="plan-dot"></div><div class="plan-line"></div></div>
+        <div>
+          <div class="plan-content">
+            <h4>Пассив барилга & Эрчим хүчний хэмнэлтийн сургалт</h4>
+            <p>Барилгын холбоотой хамтран +50 инженерт зориулсан мэргэжлийн сургалт</p>
+            <span class="plan-sdg">SDG 11 · Тогтвортой хот</span>
+          </div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-month">6-р сар</div>
+        <div class="plan-dot-col"><div class="plan-dot"></div><div class="plan-line"></div></div>
+        <div>
+          <div class="plan-content">
+            <h4>Инженерүүдийн мэдээллийн нэгдсэн сан</h4>
+            <p>Дорноговь аймгийн харьяа болон аймагт ажилладаг +1000 инженерийн бүртгэл бүрдүүлэх</p>
+            <span class="plan-sdg">SDG 9 · Инноваци</span>
+          </div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-month">7-р сар</div>
+        <div class="plan-dot-col"><div class="plan-dot"></div><div class="plan-line"></div></div>
+        <div>
+          <div class="plan-content">
+            <h4>Гишүүдийг идэвхжүүлэх арга хэмжээ</h4>
+            <p>Аялал жуулчлалын холбоотой хамтран +50 инженерийн биет оролцоотой хамтын арга хэмжээ</p>
+            <span class="plan-sdg">SDG 17 · Хамтын ажиллагаа</span>
+          </div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-month">9-р сар</div>
+        <div class="plan-dot-col"><div class="plan-dot"></div><div class="plan-line"></div></div>
+        <div>
+          <div class="plan-content">
+            <h4>Мэргэжлийн чиг баримжаа олгох аялал</h4>
+            <p>ЕБС-ийн сурагчид болон ААН-үүдэд +100 сурагч, +5 ААН-р танилцуулах аялал</p>
+            <span class="plan-sdg">SDG 4 · Боловсрол</span>
+          </div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-month">10-р сар</div>
+        <div class="plan-dot-col"><div class="plan-dot"></div><div class="plan-line"></div></div>
+        <div>
+          <div class="plan-content">
+            <h4>ШУТИС-тай хамтран ажиллах санамж бичиг</h4>
+            <p>Монгол улсын Шинжлэх ухаан технологийн их сургуультай хамтын ажиллагааны гэрээ байгуулах</p>
+            <span class="plan-sdg">SDG 17 · Хамтын ажиллагаа</span>
+          </div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-month">11-р сар</div>
+        <div class="plan-dot-col"><div class="plan-dot"></div><div class="plan-line"></div></div>
+        <div>
+          <div class="plan-content">
+            <h4>WFEO-д хамтран ажиллах судалгаа</h4>
+            <p>Дэлхийн инженерийн байгууллагуудын холбоотой хамтран ажиллах хүсэлт, хариу авах</p>
+            <span class="plan-sdg">SDG 17 · Олон улсын хамтын ажиллагаа</span>
+          </div>
+        </div>
+      </div>
+      <div class="plan-item">
+        <div class="plan-month">12-р сар</div>
+        <div class="plan-dot-col"><div class="plan-dot"></div><div class="plan-line"></div></div>
+        <div>
+          <div class="plan-content">
+            <h4>Жилийн ажлын тайлан танилцуулах</h4>
+            <p>2026 оны жилийн ажлын төлөвлөгөөний гүйцэтгэлийг нийтэд танилцуулах</p>
+            <span class="plan-sdg">SDG 16 · Засаглал</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SDG GOALS -->
+  <section class="section section-light">
+    <span class="section-label">Зорилтот чиглэлүүд</span>
+    <h2 class="section-title">Жилийн стратегийн зорилтууд</h2>
+    <p class="section-sub">Дэлхийн тогтвортой хөгжлийн зорилтуудтай уялдсан үйл ажиллагааны төлөвлөгөө.</p>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <span class="sdg-tag">SDG 16 + 17 · I улирал</span>
+        <h3>🏛️ Байгуулагдах & Засаглал</h3>
+        <ul>
+          <li>Холбооны дүрэм, засаглалын бүтэц батлах</li>
+          <li>WFEO ёс зүйн кодэд суурилсан баримт бичиг</li>
+          <li>Гишүүдийн мэдээллийн нэгдсэн сан</li>
+          <li>Жилийн тайлан, SDG impact summary</li>
+        </ul>
+      </div>
+      <div class="goal-card">
+        <span class="sdg-tag">SDG 4 · II–IV улирал</span>
+        <h3>📚 Боловсрол & Чадавх</h3>
+        <ul>
+          <li>"Инженерийн карьер & ур чадвар" семинар</li>
+          <li>Залуу инженерүүдийн mentorship хөтөлбөр</li>
+          <li>WFEO Academy онлайн сургалт нэвтрүүлэх</li>
+          <li>Их дээд сургуультай хамтарсан лекц</li>
+        </ul>
+      </div>
+      <div class="goal-card">
+        <span class="sdg-tag">SDG 7 + 13 · II–IV улирал</span>
+        <h3>⚡ Эрчим хүч & Уур амьсгал</h3>
+        <ul>
+          <li>Сэргээгдэх эрчим хүчний боломж — хэлэлцүүлэг</li>
+          <li>Эрчим хүчний үр ашгийн семинар</li>
+          <li>Уур амьсгалын өөрчлөлтийн цуврал контент</li>
+          <li>Аймгийн "Green engineering" зөвлөмж</li>
+        </ul>
+      </div>
+      <div class="goal-card">
+        <span class="sdg-tag">SDG 17 · Жилийн турш</span>
+        <h3>🌐 Олон улсын хамтын ажиллагаа</h3>
+        <ul>
+          <li>WFEO Affiliate Membership хүсэлт (I улирал)</li>
+          <li>WFEO committee-д ажиглагчаар оролцох</li>
+          <li>ШУТИС-тай хамтын ажиллагааны гэрээ</li>
+          <li>WFEO-д SDG тайлан илгээх (IV улирал)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL CTA -->
+  <section class="section section-dark" style="text-align:center;">
+    <span class="section-label">Нэгдэн ор</span>
+    <h2 class="section-title" style="color:var(--white); margin-bottom:16px;">Дорноговь аймгийн инженер үү?</h2>
+    <p class="section-sub" style="margin:0 auto 44px;">Мэдэгдэл авах, хамтран ажиллах, хамтын ажиллагааны талаар мэдэхийг хүсвэл манай Facebook хуудас болон группт нэгдэнэ үү.</p>
+    <div class="social-btns" style="justify-content:center;">
+      <a href="https://www.facebook.com/profile.php?id=61585797797165" target="_blank" class="fb-btn page-btn" style="font-size:15px; padding:14px 28px;">
+        <span class="fb-icon">f</span> Facebook Хуудас
+      </a>
+      <a href="https://www.facebook.com/groups/658585406810794" target="_blank" class="fb-btn group-btn" style="font-size:15px; padding:13px 26px; border-color:rgba(255,255,255,0.3);">
+        <span class="fb-icon">👥</span> Facebook Групп нэгдэх
+      </a>
+    </div>
+  </section>
+
+</div><!-- /page-assoc -->
+
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer">
+  <div class="footer-logo">ДОРНОГОВЬ АЙМГИЙН <span>ИНЖЕНЕРҮҮДИЙН ХОЛБОО</span></div>
+  <div class="footer-links">
+    <a href="https://www.facebook.com/profile.php?id=61585797797165" target="_blank">Facebook Хуудас</a>
+    <a href="https://www.facebook.com/groups/658585406810794" target="_blank">Facebook Групп</a>
+    <a href="#" onclick="showPage('solar');return false;">Нарны Төсөл</a>
+    <a href="#" onclick="showPage('assoc');return false;">Холбооны тухай</a>
+  </div>
+  <hr class="footer-divider">
+  <p class="footer-copy">© 2026 Дорноговь аймгийн инженерүүдийн ололт холбоо · Сайншанд хот, Дорноговь аймаг · 1$ = 3,560₮</p>
+</footer>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    const idx = id === 'solar' ? 0 : 1;
+    document.querySelectorAll('.page-tab')[idx].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Scroll animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.offer-card, .return-card, .dept-card, .goal-card, .plan-item, .reg-card, .vision-card, .mini-stat').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  // Counter animation
+  function animateCount(el, target, suffix) {
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = Math.floor(current) + suffix;
+    }, 16);
+  }
+</script>
+</body>
+</html>
